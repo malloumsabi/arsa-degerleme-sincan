@@ -5,7 +5,7 @@
 **Hazırlayan:** Malloum Soultan Sabi — 2110205677
 **Danışman:** Dr. Öğr. Üyesi Sohaib K. M. Abujayyab
 
-**Canlı uygulama:** https://BURAYA-STREAMLIT-LINKI.streamlit.app
+**Canlı uygulama:** https://arsa-degerleme-sincan.streamlit.app/
 **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
 
 ---

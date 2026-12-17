@@ -1,10 +1,33 @@
 {
   "title": "Karar Destek için CBS ve Makine Öğrenmesi Tabanlı Arsa Değerleme Sistemi (Sincan, Ankara)",
   "upload_type": "software",
-  "description": "GIS and machine-learning land valuation decision support system for Sincan (Ankara): manually collected land listings, Google Earth Engine remote-sensing features, OpenStreetMap distances, Random Forest / XGBoost / LightGBM with spatial block cross-validation and SHAP, 30 m price map and index, and a self-contained Streamlit web GIS. Course project, CME434 Coğrafi Bilgi Sistemleri, Karabük Üniversitesi.",
-  "creators": [{"name": "Sabi, Malloum Soultan", "affiliation": "Karabük Üniversitesi"}],
-  "contributors": [{"name": "Abujayyab, Sohaib K. M.", "affiliation": "Karabük Üniversitesi", "type": "Supervisor"}],
-  "keywords": ["GIS", "land valuation", "machine learning", "spatial cross-validation", "SHAP", "Google Earth Engine", "OpenStreetMap", "Streamlit", "Ankara", "Sincan"],
+  "description": "<p>Karar Destek için CBS ve Makine Öğrenmesi Tabanlı Arsa Değerleme Sistemi — Sincan (Ankara).</p><p>Ders: CME434 Coğrafi Bilgi Sistemleri, Karabük Üniversitesi.<br>Hazırlayan: Malloum Soultan Sabi (2110205677).<br>Danışman: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab</p><p>Elle toplanan satılık arsa ilanları, Google Earth Engine uzaktan algılama değişkenleri (Sentinel-2, VIIRS, SRTM, ESA WorldCover, GHSL) ve OpenStreetMap uzaklıkları; Random Forest, XGBoost ve LightGBM ile mekânsal blok çapraz doğrulama ve SHAP; 30 m tahmin ve fiyat endeksi haritası; yerel katmanlarla çalışan Streamlit web CBS karar destek uygulaması.</p>",
+  "creators": [
+    {
+      "name": "Sabi, Malloum Soultan",
+      "affiliation": "Karabük Üniversitesi"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Abujayyab, Sohaib K. M.",
+      "affiliation": "Karabük Üniversitesi",
+      "type": "Supervisor"
+    }
+  ],
+  "keywords": [
+    "GIS",
+    "land valuation",
+    "machine learning",
+    "spatial cross-validation",
+    "SHAP",
+    "Google Earth Engine",
+    "OpenStreetMap",
+    "Streamlit",
+    "Ankara",
+    "Sincan"
+  ],
   "license": "MIT",
-  "language": "tur"
+  "language": "tur",
+  "notes": "Danışman: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab"
 }
