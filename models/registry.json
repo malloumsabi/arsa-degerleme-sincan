@@ -1,0 +1,20 @@
+{
+  "versions": [
+    {
+      "version": "v1",
+      "trained_at": "2026-12-18 01:04",
+      "n_train": 36,
+      "best_model": "LightGBM",
+      "file": "model_v1.joblib",
+      "note": "entraînement initial",
+      "spatial_cv": {
+        "R2": 0.4887,
+        "RMSE_TL_m2": 4083.7651,
+        "MAE_TL_m2": 3202.3878,
+        "MAPE_%": 96.3868,
+        "R2_log": 0.3922
+      }
+    }
+  ],
+  "current": "v1"
+}

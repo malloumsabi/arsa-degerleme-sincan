@@ -1,0 +1,9 @@
+{
+  "n": 36,
+  "k_neighbours": 6,
+  "variable": "log(unit_tl_m2)",
+  "moran_I": 0.3985,
+  "expected_I": -0.0286,
+  "z_score": 5.308,
+  "p_value_sim": 0.0003
+}
