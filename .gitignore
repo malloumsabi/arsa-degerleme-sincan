@@ -1,0 +1,11 @@
+# Données privées : URL, İlan No, Ada/Parsel -> annexe du rapport uniquement
+data/private/
+# Tests du pipeline sur couches synthétiques
+data/layers_synthetic/
+models/synthetic_test/
+outputs/synthetic_test/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.venv/

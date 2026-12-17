@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Bu yazılımı kullanırsanız lütfen aşağıdaki şekilde atıf yapın."
+title: "Karar Destek için CBS ve Makine Öğrenmesi Tabanlı Arsa Değerleme Sistemi (Sincan, Ankara)"
+authors:
+  - family-names: Sabi
+    given-names: Malloum Soultan
+    affiliation: Karabük Üniversitesi
+license: MIT
+date-released: 2026-12-19
+# doi: 10.5281/zenodo.XXXXXXX   <- Zenodo DOI alındıktan sonra ekleyin
