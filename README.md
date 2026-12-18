@@ -1,12 +1,12 @@
 # Karar Destek için CBS ve Makine Öğrenmesi Tabanlı Arsa Değerleme Sistemi
 
-**Çalışma alanı:** Sincan, Ankara
-**Ders:** CME434 Coğrafi Bilgi Sistemleri, Karabük Üniversitesi
-**Hazırlayan:** Malloum Soultan Sabi — 2110205677
-**Danışman:** Dr. Öğr. Üyesi Sohaib K. M. Abujayyab
-
-**Canlı uygulama:** https://arsa-degerleme-sincan.streamlit.app/
-**Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+- **Çalışma alanı:** Sincan, Ankara
+- **Ders:** CME434 Coğrafi Bilgi Sistemleri, Karabük Üniversitesi
+- **Hazırlayan:** Malloum Soultan Sabi — 2110205677
+- **Danışman:** Dr. Öğr. Üyesi Sohaib K. M. Abujayyab
+- **Canlı uygulama:** https://arsa-degerleme-sincan.streamlit.app/
+- **GitHub:** https://github.com/malloumsabi/arsa-degerleme-sincan
+- **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25362615.svg)](https://doi.org/10.5281/zenodo.25362615)
 
 ---
 
