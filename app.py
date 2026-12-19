@@ -418,11 +418,15 @@ def page_index():
         x, y = TO_UTM.transform(out["last_clicked"]["lng"], out["last_clicked"]["lat"])
         i = int(np.argmin(np.hypot(grid["x"] - x, grid["y"] - y)))
         st.info(f"Seçilen hücre: endeks **{idx[i]:.0f}**, tahmini **{tl(pred[i])} TL/m²**")
+    import altair as alt
     bins = np.array([0, 50, 75, 90, 110, 125, 150, 200, 1e9])
-    hist = pd.Series(pd.cut(idx[np.isfinite(idx)], bins, labels=["<50", "50–75", "75–90", "90–110", "110–125",
-                                                                  "125–150", "150–200", ">200"])).value_counts(sort=False)
-    st.bar_chart(pd.DataFrame({"endeks sınıfı": hist.index.astype(str), "hücre sayısı": hist.values}),
-                 x="endeks sınıfı", y="hücre sayısı", height=220)
+    labels = ["<50", "50–75", "75–90", "90–110", "110–125", "125–150", "150–200", ">200"]
+    hist = pd.Series(pd.cut(idx[np.isfinite(idx)], bins, labels=labels)).value_counts(sort=False).reindex(labels)
+    hdf = pd.DataFrame({"endeks sınıfı": labels, "hücre sayısı": hist.fillna(0).astype(int).values})
+    st.altair_chart(alt.Chart(hdf).mark_bar(color="#1f77b4").encode(   # sınıflar küçükten büyüğe sıralı
+        x=alt.X("endeks sınıfı:N", sort=labels, title="endeks sınıfı", axis=alt.Axis(labelAngle=0)),
+        y=alt.Y("hücre sayısı:Q", title="hücre sayısı"),
+        tooltip=["endeks sınıfı", "hücre sayısı"]).properties(height=220), width="stretch")
     c1, c2 = st.columns(2)
     c1.download_button(f"Endeks haritasını indir (GeoTIFF, {APP_GRID_STEP} m)",
                        grid_tif_bytes(to_raster(grid, idx), grid, "price index, median = 100"),
