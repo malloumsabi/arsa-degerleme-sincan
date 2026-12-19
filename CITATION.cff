@@ -7,7 +7,7 @@ authors:
     affiliation: Karabük Üniversitesi
 license: MIT
 date-released: 2026-12-19
-doi: 10.5281/zenodo.25362615
+doi: 10.5281/zenodo.25362614
 version: v1.0.1
 repository-code: "https://github.com/malloumsabi/arsa-degerleme-sincan"
 url: "https://arsa-degerleme-sincan.streamlit.app/"
