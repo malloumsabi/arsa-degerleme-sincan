@@ -26,6 +26,7 @@ def main():
     w = KNN.from_dataframe(gdf, k=K)
     w.transform = "r"
 
+    np.random.seed(42)                      # pseudo p-valeur reproductible
     mi = Moran(y, w, permutations=PERMS)
     res = {"n": int(len(y)), "k_neighbours": K, "variable": "log(unit_tl_m2)",
            "moran_I": round(float(mi.I), 4), "expected_I": round(float(mi.EI), 4),

@@ -1,4 +1,4 @@
 ,n_estimators,min_samples_leaf,max_features,max_depth,subsample,reg_lambda,min_child_weight,learning_rate,colsample_bytree,num_leaves,min_child_samples
-RandomForest,400.0,3.0,0.3,6.0,,,,,,,
-XGBoost,800.0,,,2.0,0.7,0.5,1.0,0.1,0.7,,
-LightGBM,800.0,,,,0.7,0.0,,0.05,0.5,4.0,3.0
+RandomForest,200.0,3.0,0.3,,,,,,,,
+XGBoost,800.0,,,2.0,0.7,1.0,1.0,0.02,0.5,,
+LightGBM,200.0,,,,0.7,0.0,,0.1,1.0,15.0,8.0

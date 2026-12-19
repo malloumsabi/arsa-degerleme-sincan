@@ -37,7 +37,7 @@ Google API'si çağrılmaz; OpenStreetMap altlık haritası isteğe bağlıdır.
 
 | Veri | Kaynak | Tarih | Çözünürlük |
 |---|---|---|---|
-| Satılık arsa ilanları (elle) | sahibinden.com | Aralık 2026 | nokta |
+| Satılık arsa ilanları (elle) | sahibinden.com | Kasım–Aralık 2026 | nokta |
 | Parsel konumu | TKGM Parsel Sorgu | Aralık 2026 | parsel merkezi |
 | NDVI, NDBI, MNDWI | Sentinel-2 L2A (GEE) | Nisan–Ekim 2026 medyanı | 10–20 m → 30 m |
 | Gece ışıkları | NOAA VIIRS DNB (GEE) | 2025–2026 | ≈463 m → 30 m |
@@ -63,36 +63,51 @@ ilan numaraları ve ada/parsel bilgileri raporun gizli ekindedir (`data/private/
 
 ## 5. Sonuçlar
 
-**Veri:** 38 ilan toplandı; 2'si (kat irtifakı / daire karşılığı hisse) çıkarıldı → **36 değer noktası**, ilan tarihleri
-05–17.12.2026. Medyan birim fiyat 4.170 TL/m² (konut 10.069, villa 4.527, tarla 2.384, bağ-bahçe 1.064 TL/m²).
-Sentinel-2 görüntü tarihi: **12.09.2026** (36SVJ, 36TVK); mevsimlik medyan 70 görüntü; OSM verisi 18.12.2026.
+**Veri:** 79 ilan toplandı; 2'si (kat irtifakı / daire getirili proje hissesi) arsa olmadığı için, 1'i aynı mülkün
+ikinci ilanı olabileceği için çıkarıldı → **76 değer noktası**, ilan tarihleri 21.11–18.12.2026. Medyan birim fiyat
+3.125 TL/m² (konut 5.580, villa 4.527, tarla 1.417, bağ-bahçe 1.173 TL/m²). İlanların 40'ı Temelli, 13'ü Yenikent
+mahallelerindedir. Sentinel-2 görüntü tarihi: **12.09.2026** (36SVJ, 36TVK); mevsimlik medyan 70 görüntü; OSM verisi 18.12.2026.
 
-**Mekânsal otokorelasyon:** Global Moran's I = **0,398** (log TL/m², k = 6, p = 0,0003). LISA: Mevlana/Fatih ve
-Yenipeçenek'te yüksek–yüksek (HH), Temelli'nin güneyinde düşük–düşük (LL) kümeler → mekânsal blok doğrulaması gereklidir.
+**Mekânsal otokorelasyon:** Global Moran's I = **0,405** (log TL/m², k = 6, z = 7,08, p = 0,0001). LISA: Yenipeçenek,
+Mevlana/Fatih, Yenikent ve Sincan merkezinde yüksek–yüksek (HH, 15 nokta), Temelli'nin güney ve batısında düşük–düşük
+(LL, 10 nokta) kümeler → mekânsal blok doğrulaması gereklidir.
 
-**Model karşılaştırması** (iç içe mekânsal blok çapraz doğrulama, 7 k-means bloğu, 5 kat; hata TL/m²):
+**Model karşılaştırması** (iç içe mekânsal blok çapraz doğrulama, 12 k-means bloğu, 5 kat; hata TL/m²):
 
-| Model | R² | RMSE | MAE | R² (rastgele CV, iyimser) |
-|---|---|---|---|---|
-| Referans (medyan) | −0,47 | 6.929 | 5.418 | — |
-| Random Forest | 0,17 | 5.208 | 3.841 | 0,59 |
-| XGBoost | 0,28 | 4.848 | 3.453 | 0,61 |
-| **LightGBM** | **0,49** | **4.084** | **3.202** | 0,58 |
+| Model | R² | RMSE | MAE | MAPE (%) | R² (rastgele CV, iyimser) |
+|---|---|---|---|---|---|
+| Referans (medyan) | −0,13 | 5.063 | 3.291 | 148,2 | — |
+| Random Forest | 0,19 | 4.284 | 2.708 | 78,8 | 0,59 |
+| **XGBoost** | **0,26** | **4.109** | **2.613** | **68,0** | 0,62 |
+| LightGBM | 0,24 | 4.157 | 2.659 | 75,2 | 0,60 |
 
-Seçilen model: **LightGBM (v1, 18.12.2026)**. Rastgele CV'nin daha yüksek R² vermesi, mekânsal otokorelasyonun
+Seçilen model: **XGBoost (v2, 18.12.2026)**. Rastgele CV'nin daha yüksek R² vermesi, mekânsal otokorelasyonun
 performansı yapay olarak şişirdiğini gösterir; raporlanan değerler mekânsal blok değerleridir.
 
-**SHAP — en etkili değişkenler:** hastaneye uzaklık, NDBI (yapılaşma), su kaynağına uzaklık, parsel alanı (büyük
-parselde birim fiyat düşer), Kızılay'a uzaklık, parka ve okula uzaklık. Kent merkezine ve hizmetlere yakınlık ile
-yapılaşma yoğunluğu değeri artırır.
+**Sürüm geçmişi** (`models/registry.json`):
 
-**Harita:** 30 m ızgarada (958.712 hücre) referans parsel (500 m², konut, müstakil) için medyan 3.247 TL/m²;
-%5–%95 aralığı 1.088–13.472 TL/m². Endeks haritasında Sincan merkezi–Yenikent hattı 300–500, Temelli'nin güney ve
-batısı 25–50 düzeyindedir. Dosyalar: `outputs/pred_tl_m2_30m.tif`, `outputs/price_index_30m.tif`.
+| Sürüm | Tarih | İlan | Model | R² | RMSE | MAE | MAPE (%) |
+|---|---|---|---|---|---|---|---|
+| v1 | 18.12.2026 01:04 | 36 | LightGBM | 0,49 | 4.084 | 3.202 | 96,4 |
+| v2 | 18.12.2026 22:14 | 76 | XGBoost | 0,26 | 4.109 | 2.613 | 68,0 |
 
-**Sınırlılıklar:** Örneklem küçüktür (36 nokta; hedef 300); fiyatlar talep edilen fiyatlardır; hisseli satışlar ve
-eksik emsal bilgisi (%50) belirsizliği artırır. Tahmin aralıkları bu nedenle geniştir (%80 aralık ≈ tahminin 0,26–2,5 katı).
-Yeni ilanlar uygulamadaki **Veri yükle & yeniden eğit** sayfasıyla eklenebilir.
+v2'de MAE ve MAPE belirgin biçimde düşmüş, R² ise yeni verinin daha geniş ve kırsal ağırlıklı bir alanı kapsaması ve 12
+bloğun modeli daha uzak bölgelerde sınaması nedeniyle azalmıştır. Test bölmeleri farklı olduğu için iki sürüm doğrudan
+karşılaştırılamaz.
+
+**SHAP — en etkili değişkenler (XGBoost):** parka uzaklık, parsel alanı (büyük parselde birim fiyat düşer), ana yola,
+hastaneye, otobüs durağına ve okula uzaklık, tarla imarı ve eğim. Hizmetlere ve ulaşıma yakınlık değeri artırır; tarla
+imarı ve dik arazi değeri düşürür.
+
+**Harita:** 30 m ızgarada (958.712 hücre) referans parsel (500 m², konut, müstakil) için medyan 2.841 TL/m²;
+%5–%95 aralığı 1.004–13.083 TL/m². İlan noktalarında endeks Sincan merkezi ve Yenikent çekirdeğinde 540–740,
+Fatih–Yenipeçenek'te 305–465, Temelli'nin güney ve batı uçlarında 22–123 düzeyindedir. Dosyalar:
+`outputs/pred_tl_m2_30m.tif`, `outputs/price_index_30m.tif`.
+
+**Sınırlılıklar:** Proje 300 ilan hedeflemiştir; çalışma tek kişi tarafından yürütüldüğü ve her ilan bot kullanılmadan
+elle kaydedilip TKGM'de doğrulandığı için 76 değer noktası elde edilmiştir. Fiyatlar talep edilen fiyatlardır; hisseli
+satışlar, hobi bahçelerindeki yapılar ve eksik emsal bilgisi (%67) belirsizliği artırır. Tahmin aralıkları bu nedenle
+geniştir (%80 aralık ≈ tahminin 0,42–3,4 katı). Yeni ilanlar uygulamadaki **Veri yükle & yeniden eğit** sayfasıyla eklenebilir.
 
 ## 6. Klasör yapısı
 

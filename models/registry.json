@@ -6,7 +6,7 @@
       "n_train": 36,
       "best_model": "LightGBM",
       "file": "model_v1.joblib",
-      "note": "entraînement initial",
+      "note": "ilk eğitim (36 ilan)",
       "spatial_cv": {
         "R2": 0.4887,
         "RMSE_TL_m2": 4083.7651,
@@ -14,7 +14,22 @@
         "MAPE_%": 96.3868,
         "R2_log": 0.3922
       }
+    },
+    {
+      "version": "v2",
+      "trained_at": "2026-12-18 22:14",
+      "n_train": 76,
+      "best_model": "XGBoost",
+      "file": "model_v2.joblib",
+      "note": "76 ilan ile yeniden eğitim",
+      "spatial_cv": {
+        "R2": 0.2555,
+        "RMSE_TL_m2": 4108.7157,
+        "MAE_TL_m2": 2612.642,
+        "MAPE_%": 68.0453,
+        "R2_log": 0.3873
+      }
     }
   ],
-  "current": "v1"
+  "current": "v2"
 }

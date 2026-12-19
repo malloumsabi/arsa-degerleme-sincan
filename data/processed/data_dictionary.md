@@ -1,45 +1,45 @@
-# Dictionnaire des données — regression_dataset.csv
+# Veri sözlüğü — regression_dataset.csv
 
-Projet : Karar Destek için CBS ve Makine Öğrenmesi Tabanlı Arsa Değerleme Sistemi (Sincan, Ankara)
+Proje: Karar Destek için CBS ve Makine Öğrenmesi Tabanlı Arsa Değerleme Sistemi (Sincan, Ankara)
 
-Système de coordonnées de travail : EPSG:32636 (WGS 84 / UTM 36N). Données manquantes : cellule vide.
+Koordinat sistemi: EPSG:32636 (WGS 84 / UTM 36N). Eksik değer: boş hücre.
 
-| Variable | Description | Source | Date | Résolution / méthode | Unité |
+| Değişken | Açıklama | Kaynak | Tarih | Çözünürlük / yöntem | Birim |
 |---|---|---|---|---|---|
-| ilan_no | Identifiant public anonyme du point (P001…). Correspondance avec le vrai İlan No dans l'annexe privée | — | — | — | — |
-| lat, lon | Coordonnées de la parcelle (centre de la parcelle TKGM) | TKGM Parsel Sorgu (parselsorgu.tkgm.gov.tr) | date de collecte | point | degrés WGS84 |
-| x, y | Coordonnées projetées | calculé | — | — | m, UTM 36N (EPSG:32636) |
-| unit_tl_m2 | Prix demandé / surface = variable cible (modélisée en log) | annonce sahibinden.com | ilan_tarihi | — | TL/m² |
-| m2, log_m2 | Surface de la parcelle (ou de la part vendue) et son logarithme | annonce | ilan_tarihi | — | m² |
-| emsal | Coefficient d'emprise (KAKS / emsal) ; vide si non indiqué | annonce | ilan_tarihi | — | ratio |
-| gabari | Hauteur maximale autorisée ; vide si non indiquée | annonce | ilan_tarihi | — | m |
-| gabari_serbest | 1 si la hauteur est « Serbest » (libre) | annonce | ilan_tarihi | — | 0/1 |
-| hobi_bahcesi | 1 si l'annonce est un jardin d'agrément (hobi bahçesi) | contrôle manuel | — | — | 0/1 |
-| yapi_fiyata_dahil | 1 si une construction est incluse dans le prix | contrôle manuel | — | — | 0/1 |
-| imar_* | Zonage (imar durumu) en variables indicatrices : konut, villa, ticari, ticari_konut, sanayi, tarla, bag_bahce | annonce | ilan_tarihi | — | 0/1 |
-| tapu_* | Type de titre : mustakil, hisseli, kooperatif_hisseli | annonce | ilan_tarihi | — | 0/1 |
-| ndvi_300 | Indice de végétation NDVI = (B8−B4)/(B8+B4) | Sentinel-2 L2A (COPERNICUS/S2_SR_HARMONIZED), médiane 2026-04-01 → 2026-10-31, nuages masqués (SCL) | 2026 | 10 m, moyenne focale, rayon 300 m, rééchantillonné sur grille 30 m (EPSG:32636) | indice |
-| ndbi_300 | Indice de bâti NDBI = (B11−B8)/(B11+B8) | Sentinel-2 L2A (COPERNICUS/S2_SR_HARMONIZED), médiane 2026-04-01 → 2026-10-31, nuages masqués (SCL) | 2026 | 20 m, moyenne focale, rayon 300 m, rééchantillonné sur grille 30 m (EPSG:32636) | indice |
-| mndwi_300 | Indice d'eau MNDWI = (B3−B11)/(B3+B11) | Sentinel-2 L2A (COPERNICUS/S2_SR_HARMONIZED), médiane 2026-04-01 → 2026-10-31, nuages masqués (SCL) | 2026 | 20 m, moyenne focale, rayon 300 m, rééchantillonné sur grille 30 m (EPSG:32636) | indice |
-| viirs_rad | Lumières nocturnes (radiance moyenne, médiane mensuelle) | NOAA VIIRS DNB VCMSLCFG | 2025-01 → 2026-11 | ≈ 463 m, bilinéaire → 30 m | nW/cm²/sr |
-| elevation_m | Altitude | SRTM 1 arc-sec (USGS/SRTMGL1_003) | 2000 | 30 m | m |
-| slope_deg | Pente | SRTM (ee.Terrain.slope) | 2000 | 30 m | degrés |
-| built_frac_300 | Part de surface bâtie (classe 50) | ESA WorldCover v200 (2021), 10 m | 2021 | moyenne focale, rayon 300 m, rééchantillonné sur grille 30 m (EPSG:32636) | fraction 0–1 |
-| crop_frac_300 | Part de cultures (classe 40) | ESA WorldCover v200 (2021), 10 m | 2021 | moyenne focale, rayon 300 m, rééchantillonné sur grille 30 m (EPSG:32636) | fraction 0–1 |
-| green_frac_300 | Part d'arbres + prairies (classes 10, 30) | ESA WorldCover v200 (2021), 10 m | 2021 | moyenne focale, rayon 300 m, rééchantillonné sur grille 30 m (EPSG:32636) | fraction 0–1 |
-| ghsl_built_300 | Fraction de surface bâtie | JRC GHSL P2023A GHS_BUILT_S, 100 m | 2020 | moyenne focale, rayon 300 m, rééchantillonné sur grille 30 m (EPSG:32636) | fraction 0–1 |
-| ghsl_change_300 | Évolution de la fraction bâtie 2010 → 2020 (dynamique d'urbanisation) | JRC GHSL P2023A GHS_BUILT_S, 100 m | 2010, 2020 | moyenne focale, rayon 300 m, rééchantillonné sur grille 30 m (EPSG:32636) | Δ fraction |
-| dist_main_road_m | Distance à la route principale la plus proche (motorway → secondary) | OpenStreetMap via osmnx (Overpass), date d'extraction : 2026-12-18 | 2026-12-18 | vecteur | m |
-| dist_rail_station_m | Distance à la gare / station de métro ou Başkentray la plus proche | OpenStreetMap via osmnx (Overpass), date d'extraction : 2026-12-18 | 2026-12-18 | vecteur | m |
-| dist_bus_stop_m | Distance à l'arrêt de bus le plus proche | OpenStreetMap via osmnx (Overpass), date d'extraction : 2026-12-18 | 2026-12-18 | vecteur | m |
-| n_bus_stops_500m | Nombre d'arrêts de bus à moins de 500 m | OpenStreetMap via osmnx (Overpass), date d'extraction : 2026-12-18 | 2026-12-18 | vecteur | nombre |
-| dist_school_m | Distance à l'école la plus proche (école, lycée, université, maternelle) | OpenStreetMap via osmnx (Overpass), date d'extraction : 2026-12-18 | 2026-12-18 | vecteur | m |
-| dist_hospital_m | Distance à l'hôpital / la clinique la plus proche | OpenStreetMap via osmnx (Overpass), date d'extraction : 2026-12-18 | 2026-12-18 | vecteur | m |
-| dist_park_m | Distance au parc / jardin / aire de jeux le plus proche | OpenStreetMap via osmnx (Overpass), date d'extraction : 2026-12-18 | 2026-12-18 | vecteur | m |
-| dist_water_m | Distance au cours d'eau / plan d'eau le plus proche | OpenStreetMap via osmnx (Overpass), date d'extraction : 2026-12-18 | 2026-12-18 | vecteur | m |
-| dist_industrial_m | Distance à la zone industrielle la plus proche (dont OSB) | OpenStreetMap via osmnx (Overpass), date d'extraction : 2026-12-18 | 2026-12-18 | vecteur | m |
-| dist_mall_m | Distance au centre commercial le plus proche | OpenStreetMap via osmnx (Overpass), date d'extraction : 2026-12-18 | 2026-12-18 | vecteur | m |
-| dist_sincan_center_m | Distance à la mairie de Sincan | géocodage OSM (Nominatim) | 2026-12-18 | vecteur | m |
-| dist_kizilay_m | Distance à Kızılay (centre d'Ankara) | géocodage OSM (Nominatim) | 2026-12-18 | vecteur | m |
+| ilan_no | Anonim nokta numarası (P001…); gerçek İlan No raporun gizli ekinde | — | — | — | — |
+| lat, lon | Parsel merkezi koordinatı | TKGM Parsel Sorgu (parselsorgu.tkgm.gov.tr) | toplama tarihi | nokta | derece (WGS 84) |
+| x, y | Projeksiyonlu koordinat | hesaplanmış | — | — | m (UTM 36N, EPSG:32636) |
+| unit_tl_m2 | İlan fiyatı / alan; hedef değişken (log alınarak modellenir) | sahibinden.com ilanı | ilan tarihi | — | TL/m² |
+| m2, log_m2 | Parsel (veya satılan hisse) alanı ve logaritması | ilan | ilan tarihi | — | m² |
+| emsal | Emsal (KAKS); belirtilmemişse boş | ilan | ilan tarihi | — | oran |
+| gabari | Azami bina yüksekliği; belirtilmemişse boş | ilan | ilan tarihi | — | m |
+| gabari_serbest | Gabari "serbest" ise 1 | ilan | ilan tarihi | — | 0/1 |
+| hobi_bahcesi | Hobi bahçesi ilanı ise 1 | elle kontrol | — | — | 0/1 |
+| yapi_fiyata_dahil | Fiyata yapı dahil ise 1 | elle kontrol | — | — | 0/1 |
+| imar_* | İmar göstergeleri: konut, villa, ticari, ticari_konut, sanayi, tarla, bag_bahce | ilan | ilan tarihi | — | 0/1 |
+| tapu_* | Tapu göstergeleri: mustakil, hisseli, kooperatif_hisseli | ilan | ilan tarihi | — | 0/1 |
+| ndvi_300 | Bitki indeksi (B8−B4)/(B8+B4) | Sentinel-2 L2A medyanı (COPERNICUS/S2_SR_HARMONIZED), bulutlar SCL ile maskelendi | Nisan–Ekim 2026 | 10 m; 300 m odak ortalaması; 30 m ızgara (EPSG:32636) | indeks |
+| ndbi_300 | Yapılaşma indeksi (B11−B8)/(B11+B8) | Sentinel-2 L2A medyanı (COPERNICUS/S2_SR_HARMONIZED), bulutlar SCL ile maskelendi | Nisan–Ekim 2026 | 20 m; 300 m odak ortalaması; 30 m ızgara (EPSG:32636) | indeks |
+| mndwi_300 | Su indeksi (B3−B11)/(B3+B11) | Sentinel-2 L2A medyanı (COPERNICUS/S2_SR_HARMONIZED), bulutlar SCL ile maskelendi | Nisan–Ekim 2026 | 20 m; 300 m odak ortalaması; 30 m ızgara (EPSG:32636) | indeks |
+| viirs_rad | Gece ışığı (aylık ortalama radyansın medyanı) | NOAA VIIRS DNB VCMSLCFG | 2025–2026 (21 ay) | ≈ 463 m; bilineer → 30 m | nW/cm²/sr |
+| elevation_m | Yükseklik | SRTM 1″ (USGS/SRTMGL1_003) | 2000 | 30 m | m |
+| slope_deg | Eğim | SRTM 1″ (ee.Terrain.slope) | 2000 | 30 m | derece |
+| built_frac_300 | Yapılaşmış alan payı (sınıf 50) | ESA WorldCover v200 | 2021 | 10 m; 300 m odak ortalaması; 30 m ızgara (EPSG:32636) | 0–1 |
+| crop_frac_300 | Tarım alanı payı (sınıf 40) | ESA WorldCover v200 | 2021 | 10 m; 300 m odak ortalaması; 30 m ızgara (EPSG:32636) | 0–1 |
+| green_frac_300 | Ağaç + çayır payı (sınıf 10, 30) | ESA WorldCover v200 | 2021 | 10 m; 300 m odak ortalaması; 30 m ızgara (EPSG:32636) | 0–1 |
+| ghsl_built_300 | Yapılaşmış yüzey oranı | JRC GHSL P2023A (GHS_BUILT_S) | 2020 | 100 m; 300 m odak ortalaması; 30 m ızgara (EPSG:32636) | 0–1 |
+| ghsl_change_300 | Yapılaşma artışı | JRC GHSL P2023A (GHS_BUILT_S) | 2010 → 2020 | 100 m; 300 m odak ortalaması; 30 m ızgara (EPSG:32636) | Δ oran |
+| dist_main_road_m | En yakın ana yola uzaklık (motorway–secondary) | OpenStreetMap (osmnx) | 2026-12-18 | vektör | m |
+| dist_rail_station_m | En yakın raylı sistem istasyonuna uzaklık | OpenStreetMap (osmnx) | 2026-12-18 | vektör | m |
+| dist_bus_stop_m | En yakın otobüs durağına uzaklık | OpenStreetMap (osmnx) | 2026-12-18 | vektör | m |
+| n_bus_stops_500m | 500 m içindeki otobüs durağı sayısı | OpenStreetMap (osmnx) | 2026-12-18 | vektör | adet |
+| dist_school_m | En yakın okula uzaklık (okul, üniversite, anaokulu) | OpenStreetMap (osmnx) | 2026-12-18 | vektör | m |
+| dist_hospital_m | En yakın hastane / kliniğe uzaklık | OpenStreetMap (osmnx) | 2026-12-18 | vektör | m |
+| dist_park_m | En yakın park / bahçe / oyun alanına uzaklık | OpenStreetMap (osmnx) | 2026-12-18 | vektör | m |
+| dist_water_m | En yakın akarsu / su yüzeyine uzaklık | OpenStreetMap (osmnx) | 2026-12-18 | vektör | m |
+| dist_industrial_m | En yakın sanayi alanına uzaklık | OpenStreetMap (osmnx) | 2026-12-18 | vektör | m |
+| dist_mall_m | En yakın AVM'ye uzaklık | OpenStreetMap (osmnx) | 2026-12-18 | vektör | m |
+| dist_sincan_center_m | Sincan Belediyesi'ne uzaklık | OSM Nominatim | 2026-12-18 | vektör | m |
+| dist_kizilay_m | Kızılay Meydanı'na uzaklık | OSM Nominatim | 2026-12-18 | vektör | m |
 
-Les annonces ont été collectées à la main sur sahibinden.com (pas de robot), sans nom ni téléphone de vendeur. Les URL et les numéros d'annonce réels sont dans l'annexe privée du rapport et ne sont pas publiés.
+İlanlar sahibinden.com'dan elle toplanmıştır (bot kullanılmamıştır); satıcı adı ve telefon numarası kaydedilmemiştir. İlan URL'leri ve gerçek ilan numaraları raporun gizli ekindedir, depoda yayımlanmaz.

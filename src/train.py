@@ -194,7 +194,7 @@ def obs_vs_pred(res: dict, figs_dir):
     fig.tight_layout(); fig.savefig(figs_dir / "obs_vs_pred.png", dpi=150); plt.close(fig)
 
 
-def main(synthetic: bool, n_iter: int):
+def main(synthetic: bool, n_iter: int, note: str = ""):
     suffix = "_SYNTHETIC" if synthetic else ""
     ds = pd.read_csv((DATA / "layers_synthetic" if synthetic else PROCESSED) / f"regression_dataset{suffix}.csv")
     out = OUTPUTS / ("synthetic_test" if synthetic else "")
@@ -209,7 +209,7 @@ def main(synthetic: bool, n_iter: int):
     (out / "model_comparison.md").write_text(table.to_markdown(index=False))
     res["oof"].round(1).to_csv(out / "oof_predictions.csv", index=False)
     pd.DataFrame(res["params"]).T.to_csv(out / "best_params.csv")
-    entry = save_version(res, ds, note="entraînement initial" + (" (SYNTHÉTIQUE)" if synthetic else ""), models_dir=mdir)
+    entry = save_version(res, ds, note=(note or "ilk eğitim") + (" (SENTETİK)" if synthetic else ""), models_dir=mdir)
     obs_vs_pred(res, figs)
     shap_figures(res, figs, out)
     print(table.to_string(index=False))
@@ -220,5 +220,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--synthetic", action="store_true")
     ap.add_argument("--n-iter", type=int, default=25)
+    ap.add_argument("--note", default="")
     a = ap.parse_args()
-    main(a.synthetic, a.n_iter)
+    main(a.synthetic, a.n_iter, a.note)
