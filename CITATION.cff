@@ -6,8 +6,8 @@ authors:
     given-names: Malloum Soultan
     affiliation: Karabük Üniversitesi
 license: MIT
-date-released: 2026-12-18
+date-released: 2026-12-19
 doi: 10.5281/zenodo.25362615
-version: v1.0.0
+version: v1.0.1
 repository-code: "https://github.com/malloumsabi/arsa-degerleme-sincan"
 url: "https://arsa-degerleme-sincan.streamlit.app/"
